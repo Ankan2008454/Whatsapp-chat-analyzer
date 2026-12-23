@@ -1,0 +1,5 @@
+test_chat.txt
+__pycache__/
+*.zip
+.env
+.ipynb_checkpoints/
