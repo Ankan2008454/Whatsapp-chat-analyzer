@@ -9,6 +9,6 @@ def preprocess(data):
     df=pd.DataFrame(messages, columns=['Date', 'Time', 'Sender', 'Message'])
     df['DateTime'] = pd.to_datetime(
         df['Date'] + ' ' + df['Time'],
-        format='%m/%d/%y %I:%M %p'
+        format='%m/%d/%y %I:%M:%S %p'
     )
     return df
