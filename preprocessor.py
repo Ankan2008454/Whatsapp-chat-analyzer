@@ -1,7 +1,10 @@
 import pandas as pd
 import re
 def preprocess(data):
-    pattern=r'\[(.*?),(.*?)](.*?):(.*)'
+    patterns = [
+    r'\[(.*?),(.*?)](.*?):(.*)',
+    r'(.*?),(.*?) - (.*?):(.*)'
+]
     messages=re.findall(pattern,data)
     df=pd.DataFrame(messages, columns=['Date', 'Time', 'Sender', 'Message'])
     df['DateTime'] = pd.to_datetime(
