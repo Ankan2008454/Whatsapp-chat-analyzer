@@ -1,11 +1,11 @@
 import pandas as pd
 import re
 def preprocess(data):
-    pattern=r'\[(.*?),(.*?)](.*?):(.*)'
+    pattern=r'\[(.*?),\s*(.*?)\]\s*(.*?):\s*(.*)'
     messages=re.findall(pattern,data)
     df=pd.DataFrame(messages, columns=['Date', 'Time', 'Sender', 'Message'])
     df['DateTime'] = pd.to_datetime(
-        df['Date'] + ' ' + df['Time'],
+        df['Date'] +str.strip()+ ' ' + df['Time'],
         format='%m/%d/%y %I:%M:%S %p'
     )
     return df
